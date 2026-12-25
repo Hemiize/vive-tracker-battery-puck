@@ -1,0 +1,9 @@
+partdown 3
+part "Strap nut" {
+  bought
+  designation "1/4\"-20 UNC hex nut, stainless"
+  material "304 stainless"
+  sketch plan on xy { outline = ngon(6, across: 11.11 mm) - circle(d: 5.35 mm) }
+  nut = extrude(plan, 5.56 mm)
+  frame foot = place(nut.bottom, at: [0, 0])
+}

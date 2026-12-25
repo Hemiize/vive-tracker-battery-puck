@@ -1,0 +1,110 @@
+partdown 3
+part "Case" {
+  material "PETG"
+  color "#33363d"
+  made by print(walls: 4, infill: 40, supports: false)
+
+  // All x and y are the tracker's own: its 1/4 inch screw is at 0,0, its stabilizing pin at +y, its pogo pins at -y.
+  // The outline is an exact square, and the Tracker 3.0's body sits in its middle. That body reaches 41.1 mm past its screw at the contact end and 29.8 mm at the other.
+  // The cell lies crosswise behind the screw, so its width sets the size of the square.
+  param cell_w = 30.5 mm in 29..34.5 mm "Cell width, at most"
+  param cell_l = 50.5 mm in 48..53 mm "Cell length, at most"
+  let back = 9 mm + cell_w
+  let front = back - 11.3 mm
+  let half_x = (front + back) / 2
+  let cell_left = 1.85 mm - half_x
+  param corner = 3 mm "Corner radius"
+  param height = 13.4 mm in 13.4..15 mm "Case height"
+  param floor_t = 1.6 mm in 1.6..3 mm "Floor"
+  param wall = 1.5 mm in 1.5..3 mm "Wall"
+  param pilot = 2.7 mm in 2.5..4.2 mm "Lid screw holes (4.0 for heat-set inserts)"
+  // One screw at the center takes the strap's pull. The lid's cell side hooks into the case.
+  let lid_screws = [[10.6 mm, 3.5 mm], [half_x - 4.85 mm, front - 5.1 mm], [-5.4 mm, front - 5.1 mm]]
+  let hook_x = 44 mm
+  let mid = (front - back) / 2
+  let lid_thick = 2.6 mm
+  // Pocket for a 1/4-20 hex nut, 11.11 across flats, with room to drop in.
+  let nut_af = 11.35 mm
+  let board_x = 12.75 mm - half_x
+  let switch_x = half_x - 15 mm
+
+  sketch plan on xy { outline = rect(2 * half_x, front + back, center: [0, mid], corner: corner) }
+  body = extrude(plan, height)
+  bed_edge = chamfer(edges(body.bottom, body.sides), 0.5 mm)
+
+  sketch room_plan on body.top {
+    outline = rect(2 * (half_x - wall), front + back - 2 * wall, center: [0, mid], corner: 0.8 mm)
+  }
+  room = cut(room_plan, depth: height - floor_t)
+
+  // Everything that stands up to the lid.
+  sketch posts_plan on xy {
+    column = ngon(6, across: 13.8 mm)
+    bosses = repeat(circle(d: 6.4 mm), at: lid_screws)
+    boss_webs = rect(3 mm, 3 mm, center: [half_x - 2.25 mm, front - 5.1 mm]) + rect(3 mm, 3 mm, center: [half_x - 4.85 mm, front - 2.2 mm]) + rect(3 mm, 3 mm, center: [-5.4 mm, front - 2.2 mm])
+  }
+  posts = extrude(posts_plan, height)
+
+  // Ribs between the cell and the electronics. The left one is lower, so no cable gets pinched on it.
+  sketch low_rib_plan on xy { left_rib = rect(half_x - 7.75 mm, 1 mm, center: [-(half_x + 5.75 mm) / 2, -6.8 mm]) }
+  low_rib = extrude(low_rib_plan, 10.2 mm)
+  sketch divider_plan on xy {
+    right_rib = rect(5.5 mm, 1 mm, center: [17.2 mm, -6.8 mm])
+    // Keeps the cell from sliding toward its leads
+    stop = rect(1.2 mm, 5 mm, center: [cell_left + cell_l + 1.2 mm, 3.9 mm - back])
+  }
+  divider = extrude(divider_plan, height - 1 mm)
+
+  // The charger board stands on this block with 1 mm foam tape. The strap's stabilizing pin goes into it from below.
+  sketch block_plan on xy {
+    block = rect(17 mm, 17 mm, center: [board_x, front - 15.2 mm], corner: 1 mm)
+    pin_tower = circle(d: 8.4 mm, center: [0, 14 mm])
+  }
+  block = extrude(block_plan, 7.1 mm)
+  sketch guide_plan on xy { guide = rect(1.2 mm, 6 mm, center: [board_x + 11.3 mm, front - 9 mm]) }
+  guide = extrude(guide_plan, 9.7 mm)
+
+  // Cradle for the slide switch. The lid holds it down.
+  sketch cradle_plan on xy { cradle = rect(12 mm, 6.2 mm, center: [switch_x, front - 4.4 mm]) }
+  cradle = extrude(cradle_plan, height)
+  sketch switch_plan on xy(height) {
+    pocket = rect(9.1 mm, 4.2 mm, center: [switch_x, front - 3.9 mm])
+    pins = rect(6.6 mm, 4 mm, center: [switch_x, front - 6.5 mm])
+  }
+  switch_pocket = cut(switch_plan, depth: 4.05 mm)
+  sketch lever_plan on xz(3.6 mm - front) { lever = rect(5.2 mm, 4 mm, center: [switch_x, height - 1.4 mm]) }
+  lever_slot = cut(lever_plan, depth: 6 mm)
+  sketch thumb_plan on xz(0.7 mm - front) { thumb = rect(10 mm, 8 mm, center: [switch_x, height - 0.9 mm], corner: 1 mm) }
+  thumb_recess = cut(thumb_plan, depth: 2 mm)
+
+  // Center: hex pocket for the nut from inside. The tracker screw's head turns in the same pocket.
+  sketch nut_plan on xy(height) { hex = ngon(6, across: nut_af) }
+  nut_pocket = cut(nut_plan, depth: height - floor_t)
+  sketch strap_plan on xy { hole = circle(d: 6.9 mm) }
+  strap_hole = cut(strap_plan)
+  strap_lead = chamfer(edges(strap_hole.walls, body.bottom), 0.5 mm)
+
+  pilots = hole(posts.end.near([half_x - 4.85 mm, front - 5.1 mm, height]), at: lid_screws, d: pilot, depth: 8 mm)
+
+  sketch pin_plan on xy(5 mm) { pin = circle(d: 5.2 mm, center: [0, 14 mm]) }
+  pin_socket = cut(pin_plan, depth: 6 mm)
+
+  // The board's front edge sits a little way into the wall, so that its USB socket ends flush outside.
+  sketch edge_plan on xy(height) { edge = rect(21.4 mm, 1 mm, center: [board_x, front - 1.6 mm]) }
+  edge_pocket = cut(edge_plan, depth: height - 7.6 mm)
+  // USB-C: a slot that is open to the top, so the board drops straight in.
+  sketch usb_plan on xz(3.6 mm - front) { usb = rect(10.4 mm, 8 mm, center: [board_x, 12.7 mm], corner: 1.6 mm) }
+  usb_hole = cut(usb_plan, depth: 6 mm)
+
+  // Hook for the lid's cell-side edge: tip the lid's tongue in here first, then lay the lid down.
+  sketch hook_plan on xy(height) { hook = rect(hook_x, 2.2 mm, center: [0, 1.1 mm - back]) }
+  hook = extrude(hook_plan, lid_thick)
+  hook_bevel = chamfer(edges(hook.end, hook.side(hook.bottom)), 1 mm)
+  sketch slot_plan on xy(height + 1.35 mm) { slot = rect(hook_x + 1 mm, 4 mm, center: [0, 2.9 mm - back]) }
+  hook_slot = cut(slot_plan, depth: 1.35 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame lid_seat = place(origin: [0, 0, height], z: [0, 0, 1])
+  frame nut_seat = place(origin: [0, 0, floor_t], z: [0, 0, 1])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

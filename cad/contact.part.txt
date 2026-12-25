@@ -1,0 +1,12 @@
+partdown 3
+part "Wire contact" {
+  material "Copper" (density: 8900 kg/m3, modulus: 117 GPa, yield: 70 MPa)
+  color "#e6e2d6"
+  made by cut then bend
+  // Drawn as it sits in the lid: z = 0 is the lid's underside.
+  let top = 4.5 mm
+  let fold = 0.95 mm
+  let tip = -7.8 mm
+  wire = tube(along: [[0, tip, fold], [0, -15.4 mm, fold], [0, -15.4 mm, top], [0, -19 mm, top], [0, -19 mm, fold], [0, -22.4 mm, fold]], d: 1.4 mm, bend: 0.95 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

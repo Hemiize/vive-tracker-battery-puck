@@ -1,0 +1,38 @@
+partdown 3
+assembly "Vive Tracker battery puck V3" {
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use cell = part("cell.part")
+  use board = part("board.part")
+  use switch = part("switch.part")
+  use nut = part("nut.part")
+  use tracker_screw = part("tracker_screw.part")
+  use lid_screws = part("lid_screw.part", copies: 3)
+  use contact_minus = part("contact.part")
+  use contact_plus = part("contact.part")
+  use jig = part("jig.part")
+
+  joint case_place = fixed(world, case.origin, same_way: true)
+  joint lid_on = fixed(case.lid_seat, lid.seat, same_way: true)
+  joint nut_in = fixed(case.nut_seat, nut.foot)
+  joint tracker_screw_in = fixed(lid.seat, tracker_screw.seat, same_way: true)
+  joint lid_screws_in = fixed(lid.screws, lid_screws.head, same_way: true)
+  fit lid_threads = threaded(lid_screws, case)
+
+  frame minus_at = place(origin: [-5.25 mm, 0, case.height], z: [0, 0, 1])
+  frame plus_at = place(origin: [-1.75 mm, 0, case.height], z: [0, 0, 1])
+  joint minus_in = fixed(minus_at, contact_minus.seat, same_way: true)
+  joint plus_in = fixed(plus_at, contact_plus.seat, same_way: true)
+
+  // On 1 mm of foam tape, which leaves 0.8 mm above for a cell that swells, and the foam gives a little more.
+  frame cell_at = place(origin: [case.cell_left + 25.2 mm, -7.6 mm - 15 mm, 2.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint cell_in = fixed(cell_at, cell.foot)
+  // On 1 mm of foam tape.
+  frame board_at = place(origin: [case.board_x, case.front - 1.3 mm, 8.1 mm], z: [0, 0, 1])
+  joint board_in = fixed(board_at, board.foot)
+  frame switch_at = place(origin: [case.switch_x, case.front - 3.7 mm, case.height - 4.02 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  joint switch_in = fixed(switch_at, switch.foot)
+
+  frame jig_at = place(origin: [50 mm, 0, 0], z: [0, 0, 1])
+  joint jig_beside = fixed(jig_at, jig.seat, same_way: true)
+}

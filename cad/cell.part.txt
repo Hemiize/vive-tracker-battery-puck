@@ -1,0 +1,15 @@
+partdown 3
+part "LiPo cell 103048" {
+  bought
+  designation "3.7 V LiPo 103048, 1500 mAh, with protection board and JST-PH 2.0 plug"
+  material "LiPo pouch" (density: 2100 kg/m3)
+  color "#c9ccd1"
+  // rough: size of the 103048 format with its protection board; sellers differ by about 1 mm.
+  param width = 30 mm in 29..34.5 mm "Width"
+  param length = 50 mm in 48..53 mm "Length with protection board"
+  param thick = 10 mm in 9..10.3 mm "Thickness"
+  sketch plan on xy { outline = rect(width, length, corner: 2 mm) }
+  pouch = extrude(plan, thick)
+  soft = fillet(edges(pouch, horizontal), 1.5 mm)
+  frame foot = place(pouch.bottom, at: [0, 0])
+}

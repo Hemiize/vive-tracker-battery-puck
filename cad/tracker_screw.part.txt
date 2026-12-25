@@ -1,0 +1,12 @@
+partdown 3
+part "Tracker screw" {
+  bought
+  designation "1/4\"-20 UNC × 5/16\" button head screw, 5/32\" hex socket"
+  material "304 stainless"
+  // Head down, thread up. z = 0 is the face of the head that presses on the lid.
+  sketch side on xz { half = path([0, -3.35 mm], line([3 mm, -3.35 mm]), arc([5.55 mm, -0.6 mm], through: [4.75 mm, -2.4 mm]), line([5.55 mm, 0]), line([3.1 mm, 0]), line([3.1 mm, 7.94 mm]), line([0, 7.94 mm])) }
+  screw = revolve(side, axis: y)
+  sketch key_plan on xy(-1.15 mm) { key = ngon(6, across: 3.97 mm) }
+  key = cut(key_plan, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

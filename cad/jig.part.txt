@@ -1,0 +1,19 @@
+partdown 3
+part "Wire jig" {
+  material "PETG"
+  color "#e8792b"
+  made by print(walls: 4, infill: 40, supports: false)
+  param wire_d = 1.4 mm in 1.3..1.6 mm "Contact wire"
+  // why: the block is as long as the wire for one contact, so it is also the cutting gauge.
+  param cut_length = 20 mm in 18..24 mm "Wire length for one contact"
+  let legs = 3.6 mm
+  sketch plan on xy { block = rect(cut_length, 12 mm, center: [0, 0]) }
+  block = extrude(plan, 9 mm)
+  // One leg stands in the hole while the wire is bent over the edge.
+  let y_hole = 6 mm - (legs - wire_d / 2)
+  bend_hole = hole(block.top, at: [[-5 mm, y_hole], [5 mm, y_hole]], d: wire_d + 0.25 mm, depth: 6 mm)
+  sketch guide_plan on block.top { guides = repeat(rect(wire_d + 0.3 mm, 8 mm, center: [0, 4 mm]), at: [[-5 mm, y_hole], [5 mm, y_hole]]) }
+  guides = cut(guide_plan, depth: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

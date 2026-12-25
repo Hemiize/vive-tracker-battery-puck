@@ -1,0 +1,23 @@
+partdown 3
+part "USB-C charger board" {
+  bought
+  designation "IP5305 USB-C charge and 5 V boost board, about 20.5 × 25.5 mm"
+  mass 4 g
+  color "#1d4f3a"
+  // rough: outline measured from the seller's photos; parts on the board are blocks.
+  param width = 20.5 mm in 20..21 mm "Width"
+  param length = 25.5 mm in 25..26 mm "Length"
+  sketch plan on xy { outline = rect(width, length, center: [0, -length / 2]) }
+  pcb = extrude(plan, 1.2 mm)
+  sketch usb_plan on xz(-1.2 mm) { shell = rect(8.94 mm, 3.2 mm, center: [0, 2.8 mm], corner: 1.4 mm) }
+  usb = extrude(usb_plan, 7.4 mm)
+  sketch parts_plan on pcb.top {
+    coil = rect(7 mm, 7 mm, center: [4.5 mm, -18 mm])
+    chip = rect(5 mm, 4 mm, center: [-3.5 mm, -16 mm])
+  }
+  parts = extrude(parts_plan, 2.8 mm)
+  bat_pads = hole(pcb.top, at: [[-2.5 mm, -23.7 mm], [2.5 mm, -23.7 mm]], d: 1.2 mm)
+  out_pads = hole(pcb.top, at: [[9 mm, -4 mm], [9 mm, -10 mm]], d: 1.2 mm)
+  color usb.sides "#c5c8cc"
+  frame foot = place(pcb.bottom, at: [0, 0])
+}

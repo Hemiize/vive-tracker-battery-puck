@@ -1,0 +1,11 @@
+partdown 3
+part "Lid screw" {
+  bought
+  designation "M3 × 8 countersunk screw (ISO 10642 or DIN 965)"
+  material "304 stainless"
+  sketch side on xz { half = polygon([[0, 0], [3 mm, 0], [1.45 mm, -1.65 mm], [1.45 mm, -8 mm], [0, -8 mm]]) }
+  screw = revolve(side, axis: y)
+  sketch key_plan on xy { key = ngon(6, across: 2 mm) }
+  key = cut(key_plan, depth: 1.2 mm)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
