@@ -96,6 +96,12 @@ part "Case" {
   sketch usb_plan on xz(3.6 mm - front) { usb = rect(10.4 mm, 8 mm, center: [board_x, 12.7 mm], corner: 1.6 mm) }
   usb_hole = cut(usb_plan, depth: 6 mm)
 
+  // Window for the board's four charge LEDs, open to the top. They sit 1.6 mm in from the board's outer edge, 16 to 21 mm behind its USB edge.
+  let led_y = front - 19.8 mm
+  let led_w = 10 mm
+  sketch led_plan on xy(height) { window = rect(4 mm, led_w, center: [-half_x, led_y]) }
+  led_window = cut(led_plan, depth: height - 9.2 mm)
+
   // Hook for the lid's cell-side edge: tip the lid's tongue in here first, then lay the lid down.
   sketch hook_plan on xy(height) { hook = rect(hook_x, 2.2 mm, center: [0, 1.1 mm - back]) }
   hook = extrude(hook_plan, lid_thick)

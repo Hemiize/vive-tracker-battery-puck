@@ -8,7 +8,7 @@ from OCP.BRep import BRep_Builder
 from OCP.TopoDS import TopoDS_Shape
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.StlAPI import StlAPI_Writer
-R=ROOT+'reference/tracker3-model/'; P=ROOT+'print/'
+R=ROOT+'reference/tracker3-model/'; P=os.environ.get('PUCK_PRINT',ROOT+'print/')
 if not os.path.exists(R+'t3.stl') and not os.path.exists(R+'t3.brep'):
     raise SystemExit('Needs HTC\'s own 3D model of the Tracker 3.0, which is not in this repository.\nGet it from HTC, export the STEP file as STL in mm, unturned, and save it as reference/tracker3-model/t3.stl')
 if not os.path.exists(R+'t3.stl'):

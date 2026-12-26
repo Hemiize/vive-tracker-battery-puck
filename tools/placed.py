@@ -1,8 +1,8 @@
 # Loads an exported case or lid into the tracker's own axes: screw hole at 0,0 and pin toward +y, however the exporter turned it.
 from pathlib import Path; ROOT=Path(__file__).resolve().parents[1].as_posix()+'/'
 import numpy as np, trimesh
-P=ROOT+'print/'
-def placed(name,z=0.,mid=-5.65):
+P=__import__('os').environ.get('PUCK_PRINT',ROOT+'print/')
+def placed(name,z=0.,mid=float(__import__('os').environ.get('PUCK_MID',-5.65))):
     for k in (0,-90,90,180):
         m=trimesh.load(P+name); m.apply_transform(trimesh.transformations.rotation_matrix(np.radians(k),[0,0,1])); b=m.bounds
         m.apply_translation([-(b[0][0]+b[1][0])/2,mid-(b[0][1]+b[1][1])/2,-b[0][2]])

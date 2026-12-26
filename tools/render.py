@@ -10,7 +10,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.StlAPI import StlAPI_Writer
 OUT=ROOT+'build/img/'; TMP=OUT+'mesh/'; os.makedirs(TMP,exist_ok=True)
 NAMES=['case','lid','cell','board','switch','nut','screw','ls0','ls1','ls2','cminus','cplus','jig']
-if not os.path.exists(TMP+'jig.stl'):
+if not os.path.exists(TMP+'jig.stl') or os.path.getmtime(TMP+'jig.stl')<os.path.getmtime(ROOT+'print/assembly.step'):
     r=STEPControl_Reader(); r.ReadFile(ROOT+'print/assembly.step'); r.TransferRoots(); e=TopExp_Explorer(r.OneShape(),TopAbs_SOLID)
     for n in NAMES:
         s=e.Current(); BRepMesh_IncrementalMesh(s,.03,False,.15,True); w=StlAPI_Writer(); w.ASCIIMode=False; w.Write(s,TMP+n+'.stl'); e.Next()
@@ -141,6 +141,7 @@ def dress(s,dz=0):
     x,y,z=-21.1,28.1,8.1+dz
     s.box((x-2.87,y-7.4,z+1.19),(x+2.87,y+.03,z+4.42),'steel',edges=False)
     for k in (-2.87,2.87): s.cyl((x+k,y-7.4,z+2.8),(x+k,y+.03,z+2.8),3.24,'steel',edges=False)
+    for k in (-16.3,-17.7,-19.1,-20.5): s.box((x-9.5,26.9+k-.4,z+1.2),(x-7.9,26.9+k+.4,z+1.95),'#39ff6a',edges=False)
     f=26.8; s.box((x+.97,f-21.53,z+1.2),(x+8.03,f-14.47,z+4.03),'#4b515b'); s.box((x-6.03,f-18.03,z+1.2),(x-.97,f-13.97,z+4.03),'#2b2f36')
 def plug(s,o,sock=False,ax=1):
     x,y,z=o
@@ -233,9 +234,9 @@ def _s17():
     s.label('key',(20,11,-24)); s.label('nut',(0,0,0)); s.label('gap',(0,28,16.2)); s.save()
 @scene
 def _s18():
-    s=Scene('s18',(.7,1.0,.5)); 
+    s=Scene('s18',(-.8,1.0,.42)); 
     for p in ('case','lid','board','switch','screw','cminus','cplus','ls0','ls1','ls2'): s.part(p)
-    tracker(s); s.box((-26.5,37,7.5),(-15.7,58,14.5),'white'); s.box((-25.3,31,9.6),(-16.9,37,12.2),'steel'); s.tube([(-21.1,58,11),(-21.1,68,11),(-16,78,6),(-6,86,2)],3.6,'white'); s.label('usb',(-21,47,14)); s.save()
+    tracker(s); s.box((-26.5,37,7.5),(-15.7,58,14.5),'white'); s.box((-25.3,31,9.6),(-16.9,37,12.2),'steel'); s.tube([(-21.1,58,11),(-21.1,68,11),(-16,78,6),(-6,86,2)],3.6,'white'); s.label('usb',(-21,47,14)); s.label('led',(-33.8,8.4,11.5)); s.save()
 @scene
 def _under():
     s=Scene('under',(.35,.6,-1.2),up=(0,0,-1)); s.part('case'); s.part('nut'); s.part('screw'); s.label('nut',(0,0,0)); s.label('pin',(0,14,0)); s.save()
@@ -244,7 +245,7 @@ def _inside():
     s=Scene('inside',(0,0,1),up=(0,1,0),size=(1200,1200)); s.part('case')
     for p in ('nut','board','switch','cell','screw'): s.part(p)
     cables(s); s.tube([(17.6,-12,8),(24,-11,8),(27,-6,8),(26,0,7)],1.4,'red'); s.tube([(17.6,-15,8),(25,-14,8),(29,-6,8),(28,0,7)],1.4,'black'); s.box((22.5,1,1.7),(31,14,7.3),'white')
-    for k,p in dict(cell=(-6,-22,12),board=(-21,12,10),sw=(18.85,25,13),nut=(0,0,12),lm=(-12.9,-3,13),lp=(15.5,-3,13),plug=(27,8,7),hook=(0,-38.5,16)).items(): s.label(k,p)
+    for k,p in dict(cell=(-6,-22,12),board=(-21,12,10),sw=(18.85,25,13),nut=(0,0,12),lm=(-12.9,-3,13),lp=(15.5,-3,13),plug=(27,8,7),hook=(0,-38.5,16),led=(-32.5,8.4,11)).items(): s.label(k,p)
     s.save()
 if __name__=='__main__':
     for n in (sys.argv[1:] or list(S)): S[n](); print(n,end=' ')

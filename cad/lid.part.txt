@@ -30,6 +30,10 @@ part "Lid" {
   sketch trim_plan on xy(thick) { trim = rect(case.hook_x + 0.6 mm, 4 mm, center: [0, -0.9 mm - case.back]) }
   trim = cut(trim_plan)
 
+  // Lets you see the charge LEDs from above, too. The tracker rests further in.
+  sketch led_plan on xy(thick) { notch = rect(5.2 mm, case.led_w, center: [-case.half_x, case.led_y]) }
+  led_notch = cut(led_plan)
+
   sketch boss_plan on xy(thick) { boss = slot(from: [-9.2 mm, -17.219 mm], to: [9.2 mm, -17.219 mm], width: 6.6 mm) }
   boss = extrude(boss_plan, 2 mm)
   boss_edge = fillet(edges(boss.end, boss.sides), 0.6 mm)

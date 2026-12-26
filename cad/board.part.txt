@@ -16,6 +16,10 @@ part "USB-C charger board" {
     chip = rect(5 mm, 4 mm, center: [-3.5 mm, -16 mm])
   }
   parts = extrude(parts_plan, 2.8 mm)
+  // The four charge LEDs, placed from the seller's photo, good to about 0.7 mm.
+  sketch led_plan on pcb.top { leds = repeat(rect(1.6 mm, 0.8 mm), at: [[-8.7 mm, -16.3 mm], [-8.7 mm, -17.7 mm], [-8.7 mm, -19.1 mm], [-8.7 mm, -20.5 mm]]) }
+  leds = extrude(led_plan, 0.7 mm)
+  color leds.sides + leds.end "#7dff9a"
   bat_pads = hole(pcb.top, at: [[-2.5 mm, -23.7 mm], [2.5 mm, -23.7 mm]], d: 1.2 mm)
   out_pads = hole(pcb.top, at: [[9 mm, -4 mm], [9 mm, -10 mm]], d: 1.2 mm)
   color usb.sides "#c5c8cc"

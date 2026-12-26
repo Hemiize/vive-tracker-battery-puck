@@ -2,7 +2,7 @@
 from pathlib import Path; ROOT=Path(__file__).resolve().parents[1].as_posix()+'/'
 import sys; sys.path.insert(0,str(__import__('pathlib').Path(__file__).parent)); from placed import placed
 import trimesh, numpy as np
-P=ROOT+'print/'; tf=trimesh.transformations; ok=True
+P=__import__('os').environ.get('PUCK_PRINT',ROOT+'print/'); tf=trimesh.transformations; ok=True
 def load(n,z=0): return placed(n,z)
 def cyl(r,z0,z1,x=0,y=0,n=64):
     c=trimesh.creation.cylinder(radius=r,height=z1-z0,sections=n); c.apply_translation([x,y,(z0+z1)/2]); return c
@@ -10,11 +10,12 @@ def vol(*m): return float(trimesh.boolean.intersection(list(m),engine='manifold'
 def say(t,good,x=''):
     global ok; ok&=bool(good); print('ok  ' if good else 'FAIL',t,x)
 case,lid=load('case.stl'),load('lid.stl',0)
+HALF=case.extents[0]/2; MID=float(__import__('os').environ.get('PUCK_MID',-5.65)); BACK=HALF-MID; FRONT=HALF+MID  # how far the middle of the square is from the screw
 H=13.4; T=2.6; HEAD=3.35; LEN=7.94; NUT0=1.6; NUT1=7.16
 # 1. lid tips over the cell-side edge, over a screw that stands on the nut (tip at 18.45)
 tip=NUT1+HEAD+LEN
 SCREWS=[cyl(3.175,NUT1+HEAD,tip-.6,0,d) for d in (0,.12,-.12)]
-piv=np.array([0,-38.4,0]); worst=0
+piv=np.array([0,1.1-BACK,0]); worst=0
 for a in (9,8,7,6.5,6,5.5,5,4,3,2,1,0):
     best=9e9
     for dy in (0,.1,.2,.4,.7,1.1,1.6):
@@ -44,7 +45,7 @@ ex=LEN-T; say('thread into the tracker, mm',4.5<=ex<=6.0,f'{ex:.2f} = {ex/1.27:.
 print('     longest strap screw above the strap plate before it meets the tracker screw: %.1f mm'%(H-HEAD))
 print('     pin %.1f mm engaged when the screw tip first touches the tracker'%(4.7-(tip-H-T)))
 # 5. M3 screws: heads flush, bite
-case_s=(10.6,3.5),(29.0,23.1),(-5.4,23.1)
+case_s=(10.6,3.5),(round(HALF-4.85,2),round(FRONT-5.1,2)),(-5.4,round(FRONT-5.1,2))
 for x,y in case_s:
     say(f'lid screw at {x},{y}: hole through lid, 5.4 mm bite in the post', vol(lid,cyl(1.55,-.1,T+.1,x,y))<1e-3 and vol(case,cyl(1.3,H-7.9,H,x,y))<1e-3 and vol(case,cyl(1.5,H-5.4,H,x,y))>1)
 print('SCREW PATH OK' if ok else 'PROBLEM')

@@ -29,6 +29,7 @@ A 3D-printed battery pack that sits between your tracker and its strap.
 - **Centered.** An exact square, with the tracker's body over its middle.
 - **No cable to the tracker.** Two copper contacts feed 5 V into its pogo pins.
 - **Easy to charge.** USB-C on the side, next to a real power switch.
+- **Shows its charge.** A window in the side shows the board's four LEDs, even with the tracker on.
 - **Strong strap mount.** The 1/4" nut sits inside the case, so it cannot pull out.
 - **No glue.** Three screws, a hook, and foam tape under the board and cell.
 - **Cheap.** About €24 in parts for one, about €44 for three, plus some shipping.
@@ -103,15 +104,29 @@ The [build guide](docs/Build-Guide.pdf) has 18 steps with a picture for each, a 
 
 **In use:** charge the puck off your body, in a LiPo bag or on stone or metal, and stay near it. Stop using it if it swells, gets crushed or gets wet.
 
+### What the LEDs mean
+
+| | Charging | Running |
+|---|---|---|
+| 1 LED | blinks: below 25 % | steady: 3 to 25 %, blinking: nearly empty |
+| 2 LEDs | second one blinks: 25 to 50 % | 25 to 50 % |
+| 3 LEDs | third one blinks: 50 to 75 % | 50 to 75 % |
+| 4 LEDs | fourth one blinks: above 75 %, all steady: full | above 75 % |
+
+This is from the data sheet of the board's IP5305 chip. A strip of clear tape over the window, from inside, keeps sweat out.
+
 ## Other battery sizes
 
-The cell sets the size of the case. All three versions use the same other parts and passed the same fit checks.
+The cell sets the size of the case. All four versions have the LED window, use the same other parts and passed the same fit checks. `wire-jig.stl` is the same for all of them.
 
 | Version | Size | Tracker | Cell |
 |---|---|---|---|
 | **[`print/`](print)** | 67.7 × 67.7 × 16 mm | centered | 103048, 1500 mAh |
+| [`variants/centered-1600mAh-71.7mm/`](variants/centered-1600mAh-71.7mm) | 71.7 × 71.7 × 16 mm | centered | 953248 (9.5 × 32 × 50 mm), 1600 mAh |
 | [`variants/centered-2000mAh-75.7mm/`](variants/centered-2000mAh-75.7mm) | 75.7 × 75.7 × 16 mm | centered | 103450, 2000 mAh |
 | [`variants/compact-2000mAh-64.5mm/`](variants/compact-2000mAh-64.5mm) | 64.5 × 64.5 × 16 mm | 5.6 mm off the middle | 103450, 2000 mAh |
+
+The 1600 mAh version takes a cell of at most 32.7 × 51.5 × 10.1 mm, protection board included. Its size comes from a seller's picture, so measure yours first, and check that it may be charged at 1.2 A.
 
 The 2000 mAh versions fit the [EREMIT 103450](https://www.eremit.de/p/eremit-3-7v-2000mah-lipo-akku-103450). Its data sheet gives no charge limit, so ask the shop whether 1.2 A is fine. The guide's pictures show the 1500 mAh version.
 
@@ -127,11 +142,12 @@ The exported print files were measured against HTC's own 3D model of the Tracker
 | Tracker's spring pins | pressed in 0.68 to 1.18 mm of 1.58 mm |
 | Screw in the tracker's thread | about 4 turns, 2.4 mm short of the bottom |
 | Closing the lid, hex key, strap screw | nothing in the way |
+| The four charge LEDs, tracker mounted | in view from level to 66° above |
 
 ### Not proven yet
 
 - **Everything a real print shows:** tolerances, strength, and how well the contacts hold up.
-- **Board and cell sizes.** The board was measured from the seller's photos.
+- **Board and cell sizes.** The board and its LEDs were measured from the seller's photos.
 - **Radio.** The cell sits about 18 mm from the tracker's antenna, and HTC recommends 30 mm. Watch for dropouts.
 - **Runtime.** The cell holds 5.55 Wh, before losses.
 - **Idle switch-off.** The board turns off when it feeds less than about 45 mA for 32 seconds. A full, idle tracker might fall below that.
@@ -155,7 +171,7 @@ python tools/fit_check_t3.py
 python tools/screw_check.py
 ```
 
-`tools/tracker_fit.py` also needs HTC's 3D model of the tracker, which is not in this repository.
+`tools/tracker_fit.py` and `tools/led_check.py` also need HTC's 3D model of the tracker, which is not in this repository.
 
 ## Credits and license
 
