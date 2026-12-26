@@ -112,7 +112,7 @@ def nav(th):
     t=THEME[th]
     for n,s in (('zip','Download ZIP'),('guide','Build guide'),('view','Turn it in 3D'),('parts','Parts list')):
         main=n=='zip'; f=t['line'] if main else t['bg']; c='#1b1f26' if main else t['ink']
-        open(O+f'nav-{n}-{th}.svg','w',encoding='utf8',newline='\n').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 52" width="210" height="52" {FONT}><rect width="210" height="52" rx="14" fill="{f}"/><g transform="translate(20 14)" fill="none" stroke="{c}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">{IC[n]}</g>'+T(56,33,s,18.5,c)+'</svg>')
+        open(O+f'nav-{n}-{th}.svg','w',encoding='utf8',newline='\n').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 52" width="186" height="52" {FONT}><rect width="186" height="52" rx="14" fill="{f}"/><g transform="translate(16 14)" fill="none" stroke="{c}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">{IC[n]}</g>'+T(51,33,s,18.5,c)+'</svg>')
 def steps():
     import pymupdf
     d=pymupdf.open(ROOT+'docs/Build-Guide.pdf'); n=0

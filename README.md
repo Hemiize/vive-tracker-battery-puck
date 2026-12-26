@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Hemiize/vive-tracker-battery-puck/raw/main/Vive-Tracker-Puck-V3.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-zip-dark.svg"><img src="docs/images/nav-zip-light.svg" alt="Download ZIP" height="42"></picture></a>
-<a href="docs/Build-Guide.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-guide-dark.svg"><img src="docs/images/nav-guide-light.svg" alt="Build guide" height="42"></picture></a>
-<a href="docs/puck-3d.stl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-view-dark.svg"><img src="docs/images/nav-view-light.svg" alt="Turn it in 3D" height="42"></picture></a>
-<a href="#parts"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-parts-dark.svg"><img src="docs/images/nav-parts-light.svg" alt="Parts list" height="42"></picture></a>
+<a href="https://github.com/Hemiize/vive-tracker-battery-puck/raw/main/Vive-Tracker-Puck-V3.zip"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-zip-dark.svg"><img src="docs/images/nav-zip-light.svg" alt="Download ZIP" height="40"></picture></a>
+<a href="docs/Build-Guide.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-guide-dark.svg"><img src="docs/images/nav-guide-light.svg" alt="Build guide" height="40"></picture></a>
+<a href="docs/puck-3d.stl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-view-dark.svg"><img src="docs/images/nav-view-light.svg" alt="Turn it in 3D" height="40"></picture></a>
+<a href="#parts"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/nav-parts-dark.svg"><img src="docs/images/nav-parts-light.svg" alt="Parts list" height="40"></picture></a>
 </p>
 
 <p align="center">
